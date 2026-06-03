@@ -1,0 +1,15 @@
+os
+python-dotenv
+lxml
+pathlib
+fastapi
+uvicorn[standard]
+pydantic
+beautifulsoup4
+requests
+google-generativeai
+httpx
+rapidfuzz
+python-multipart
+
+

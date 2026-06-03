@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Intelligence Platform</title>
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --border: #2d3042;
+            --accent: #6c63ff;
+            --accent2: #00d2ff;
+            --text: #e2e4f0;
+            --muted: #8890a8;
+            --success: #00c9a7;
+            --error: #ff6b6b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.9rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 32px;
+            font-size: .9rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 820px;
+            margin: 0 auto 24px;
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            color: var(--accent2);
+            margin-bottom: 16px;
+            letter-spacing: .05em;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            background: #12141e;
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: .95rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent);
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: .9rem;
+            transition: opacity .2s;
+        }
+
+        button:hover {
+            opacity: .85;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #252840;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        /* Status indicator */
+        .status-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: .88rem;
+            background: #0d1120;
+            border: 1px solid var(--border);
+            min-height: 42px;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--muted);
+        }
+
+        .dot.success {
+            background: var(--success);
+        }
+
+        .dot.error {
+            background: var(--error);
+        }
+
+        /* Result card */
+        .result-card {
+            background: #12141e;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .result-card h3 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .field {
+            margin-bottom: 10px;
+        }
+
+        .field label {
+            color: var(--muted);
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .field .value {
+            font-size: .93rem;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1e2235;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: .82rem;
+            margin: 2px 3px 2px 0;
+            color: var(--accent2);
+        }
+
+        .opener-box {
+            background: #1a1f35;
+            border-left: 3px solid var(--accent);
+            padding: 10px 14px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            font-size: .92rem;
+            color: #c5c9e0;
+            margin-top: 4px;
+        }
+
+        /* Results table */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .87rem;
+        }
+
+        th {
+            background: #1a1d27;
+            color: var(--muted);
+            font-weight: 600;
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #1e2030;
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: #1a1d27;
+        }
+
+        td.mail-cell .tag {
+            font-size: .78rem;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔍 Company Intelligence Platform</h1>
+    <p class="subtitle">AI-powered company profiling from any website URL</p>
+
+    <!-- ── ENRICH SECTION ── -->
+    <div class="card">
+        <h2>⚡ ENRICH A COMPANY</h2>
+        <div class="input-row">
+            <input id="nameInput" type="text" placeholder="Website Name (optional label)" style="max-width:220px" />
+            <input id="urlInput" type="text" placeholder="https://company.com" />
+            <button class="btn-primary" onclick="runEnrich()">Enrich</button>
+        </div>
+
+        <!-- Status / Loading indicator (BONUS) -->
+        <div class="status-bar" id="statusBar">
+            <div class="dot" id="statusDot"></div>
+            <span id="statusText" style="color:var(--muted)">Ready — enter a URL and click Enrich</span>
+        </div>
+
+        <div id="enrichResult"></div>
+    </div>
+
+    <!-- ── RESULTS SECTION ── -->
+    <div class="card">
+        <h2>📊 ALL ENRICHED COMPANIES</h2>
+        <button class="btn-secondary" onclick="loadResults()">🔄 Show All Results</button>
+        <div class="table-wrap" id="resultsTable"></div>
+    </div>
+
+    <script>
+        const API = "";  // same-origin; change to "https://your-backend.com" if separate
+
+        function setStatus(state, msg) {
+            const dot = document.getElementById("statusDot");
+            const text = document.getElementById("statusText");
+            const bar = document.getElementById("statusBar");
+
+            dot.className = "dot";
+            // Clear old spinner
+            bar.querySelectorAll(".spinner").forEach(e => e.remove());
+
+            if (state === "loading") {
+                const sp = document.createElement("div");
+                sp.className = "spinner";
+                bar.insertBefore(sp, bar.firstChild);
+                dot.style.display = "none";
+                text.style.color = "var(--accent2)";
+            } else {
+                dot.style.display = "block";
+                if (state === "success") { dot.classList.add("success"); text.style.color = "var(--success)"; }
+                else if (state === "error") { dot.classList.add("error"); text.style.color = "var(--error)"; }
+                else { text.style.color = "var(--muted)"; }
+            }
+            text.textContent = msg;
+        }
+
+        function renderEmailTags(arr) {
+            if (!arr || !arr.length) return '<span style="color:var(--muted)">N/A</span>';
+            return arr.map(e => `<span class="tag">${e}</span>`).join(" ");
+        }
+
+        function renderProfile(d) {
+            return `
+    <div class="result-card">
+      <h3>${d.website_name || "Company"}</h3>
+      <div class="field"><label>Full Name</label><div class="value">${d.company_name || "—"}</div></div>
+      <div class="field"><label>Address</label><div class="value">${d.address || "—"}</div></div>
+      <div class="field"><label>Phone</label><div class="value">${d.mobile_number || "—"}</div></div>
+      <div class="field"><label>Emails</label><div class="value">${renderEmailTags(d.mail)}</div></div>
+      <div class="field"><label>Core Service</label><div class="value">${d.core_service || "—"}</div></div>
+      <div class="field"><label>Target Customer</label><div class="value">${d.target_customer || "—"}</div></div>
+      <div class="field"><label>Probable Pain Point</label><div class="value">${d.probable_pain_point || "—"}</div></div>
+      <div class="field"><label>Outreach Opener</label><div class="opener-box">${d.outreach_opener || "—"}</div></div>
+    </div>`;
+        }
+
+        async function runEnrich() {
+            const url = document.getElementById("urlInput").value.trim();
+            const name = document.getElementById("nameInput").value.trim();
+            if (!url) { setStatus("error", "Please enter a company URL"); return; }
+
+            setStatus("loading", `Scraping and analyzing ${url} …`);
+            document.getElementById("enrichResult").innerHTML = "";
+
+            try {
+                const res = await fetch(`${API}/enrich`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ url, website_name: name }),
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.detail || res.statusText);
+                }
+                const data = await res.json();
+                setStatus("success", `✅ Enriched: ${data.company_name || url}`);
+                document.getElementById("enrichResult").innerHTML = renderProfile(data);
+            } catch (e) {
+                setStatus("error", `Error: ${e.message}`);
+            }
+        }
+
+        async function loadResults() {
+            const container = document.getElementById("resultsTable");
+            container.innerHTML = '<p style="color:var(--muted);margin-top:12px">Loading…</p>';
+            try {
+                const res = await fetch(`${API}/results`);
+                const data = await res.json();
+                if (!data.length) {
+                    container.innerHTML = '<p class="empty">No results yet. Enrich some companies first!</p>';
+                    return;
+                }
+                container.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th><th>Address</th><th>Phone</th>
+            <th>Emails</th><th>Core Service</th><th>Target Customer</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(d => `
+            <tr>
+              <td><strong>${d.website_name || "—"}</strong><br/>
+                  <span style="color:var(--muted);font-size:.8rem">${d.company_name || ""}</span></td>
+              <td>${d.address || "—"}</td>
+              <td>${d.mobile_number || "—"}</td>
+              <td class="mail-cell">${renderEmailTags(d.mail)}</td>
+              <td>${d.core_service || "—"}</td>
+              <td>${d.target_customer || "—"}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>`;
+            } catch (e) {
+                container.innerHTML = `<p style="color:var(--error)">Failed to load: ${e.message}</p>`;
+            }
+        }
+    </script>
+</body>
+
+</html>

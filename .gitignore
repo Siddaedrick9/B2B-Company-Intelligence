@@ -1,0 +1,6 @@
+# Ignore the secret environment variables
+.env
+# Ignore the virtual environment folder
+.venv/
+# Ignore __pycache__
+__pycache__/

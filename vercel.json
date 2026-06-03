@@ -1,0 +1,13 @@
+{
+    "functions": {
+        "api/**/*.py": {
+            "runtime": "python"
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/api/main.py"
+        }
+    ]
+}
