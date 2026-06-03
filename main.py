@@ -8,7 +8,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import json, os, asyncio
-import json
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 import pathlib
 RESULTS_PATH = pathlib.Path("results.json")
 
@@ -56,6 +57,13 @@ app.add_middleware(
 async def root():
     return {"message": "Hello from B2B Company Intelligence API Service"}
 
+
+# 2. Serve the index.html file at the root URL path
+@app.get("/", response_class=HTMLResponse)
+def read_root():
+    index_path = os.path.join("static", "index.html")
+    with open(index_path, "r", encoding="utf-8") as file:
+        return file.read()
 
 class EnrichRequest(BaseModel):
     url: str
